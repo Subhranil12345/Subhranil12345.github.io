@@ -607,7 +607,7 @@ function init() {
     },
     onComplete: () => fontsReady.then(() => {
       gsap.timeline({ onComplete: () => $('.loader').remove() })
-        .to('.loader__inner', { y: -40, opacity: 0, duration: 0.6, ease: 'power3.in' })
+        .to('.loader > *', { y: -40, opacity: 0, duration: 0.6, ease: 'power3.in', stagger: 0.05 })
         .to('.loader', { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'power4.inOut' }, '-=0.15')
         .add(heroIntro, '-=0.55');
     }),
