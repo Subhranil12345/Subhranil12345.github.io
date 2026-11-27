@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Subhranil Das — Frontend Engineer</title>
+  <meta name="description" content="Subhranil Das — Frontend Engineer building real-time interfaces for voice & conversational AI with React, Next.js and TypeScript." />
+  <meta property="og:title" content="Subhranil Das — Frontend Engineer" />
+  <meta property="og:description" content="Real-time interfaces for voice & conversational AI. React · Next.js · TypeScript." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://subhranil12345.github.io/" />
+  <meta name="theme-color" content="#07080c" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080c'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%236ef3c5' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%238b7bff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body class="is-loading">
+  <!-- Preloader -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__name"><span>Subhranil</span><span>Das</span></div>
+      <div class="loader__row">
+        <span class="mono">initialising interface</span>
+        <span class="mono loader__count">000</span>
+      </div>
+      <div class="loader__bar"><i></i></div>
+    </div>
+  </div>
+
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+  <div class="progress" aria-hidden="true"><i></i></div>
+
+  <header class="nav">
+    <a href="#top" class="nav__logo" aria-label="Back to top">SD<span>.</span></a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn--small magnetic" href="Subhranil_Das_Resume.pdf" download>Resume <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" data-scene="hero">
+      <div class="wrap hero__wrap">
+        <p class="mono hero__kicker reveal">Frontend Engineer · Siliguri, India</p>
+        <h1 class="hero__title">
+          <span class="split">Subhranil</span>
+          <span class="split hero__title--outline">Das</span>
+        </h1>
+        <p class="hero__lead reveal">I build <em>real-time interfaces</em> for voice &amp; conversational AI — React, Next.js &amp; TypeScript, shipped test-first.</p>
+        <div class="hero__agent reveal" role="status" aria-live="off">
+          <span class="pulse"></span>
+          <span class="mono">orb.state = <b id="agentState">"listening"</b></span>
+        </div>
+        <div class="hero__cta reveal">
+          <a href="#work" class="btn btn--primary magnetic">See the work</a>
+          <a href="Subhranil_Das_Resume.pdf" target="_blank" rel="noopener" class="btn magnetic">View résumé</a>
+        </div>
+      </div>
+      <div class="hero__scroll mono" aria-hidden="true"><span>scroll</span><i></i></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about" data-scene="about">
+      <div class="wrap">
+        <p class="label mono reveal">01 — About</p>
+        <p class="about__text scrub-words">
+          Frontend engineer with 2+ years shipping production web apps across hospitality AI, voice AI and banking.
+          I specialise in real-time UIs — SSE, LiveKit, Pipecat — server-side rendering, auth and accessible interfaces,
+          working test-first in a 2,800+ test codebase with hands-on Python on the backend.
+        </p>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats" data-scene="stats" aria-label="Highlights">
+      <div class="wrap stats__grid">
+        <div class="stat reveal"><b data-count="2800" data-suffix="+">0</b><span>tests in the codebase I ship into</span></div>
+        <div class="stat reveal"><b data-count="25" data-suffix="%">0</b><span>faster page loads via Next.js SSR</span></div>
+        <div class="stat reveal"><b data-count="90" data-suffix="+">0</b><span>Lighthouse scores achieved</span></div>
+        <div class="stat reveal"><b data-count="10000" data-suffix="+">0</b><span>daily users on banking apps</span></div>
+        <div class="stat reveal"><b data-count="185" data-prefix="~">0</b><span>commits on Eko — top-2 contributor</span></div>
+        <div class="stat reveal"><b data-count="41">0</b><span>tests on one cross-stack voice feature</span></div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="experience" id="experience" data-scene="experience">
+      <div class="wrap">
+        <p class="label mono reveal">02 — Experience</p>
+        <h2 class="section-title"><span class="split">Where I've shipped</span></h2>
+
+        <article class="role">
+          <div class="role__line"></div>
+          <div class="role__meta reveal">
+            <span class="mono">Dec 2025 — Present</span>
+            <span class="chip chip--live"><i></i>current</span>
+          </div>
+          <div class="role__body">
+            <h3 class="role__company reveal">Rezolve AI</h3>
+            <p class="role__title reveal">Frontend Developer · Hospitality AI, Conversational AI &amp; Voice AI</p>
+            <ul class="role__list">
+              <li class="reveal">Build production-grade React and Next.js frontends for hospitality and voice-AI products using specification-driven, test-first development in a codebase with 2,800+ tests.</li>
+              <li class="reveal">Delivered a cross-stack React + Python feature adding Markdown support to a concierge voice agent — stripping Markdown before ElevenLabs speech and reattaching formatting to the live text stream. Added 41 tests.</li>
+              <li class="reveal">Built real-time hotel guest-service &amp; staff-ops interfaces with AI-to-human handoff, SSE notifications with optimistic UI and reconnection recovery, RBAC and runtime feature flags.</li>
+              <li class="reveal">Built Eko, a real-time voice assistant — Rive mascot synced to conversation state, barge-in, mute and reconnection handling.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role">
+          <div class="role__line"></div>
+          <div class="role__meta reveal">
+            <span class="mono">Aug 2024 — Sep 2025</span>
+            <span class="chip">intern → full-time</span>
+          </div>
+          <div class="role__body">
+            <h3 class="role__company reveal">Impacto Digifin Technologies</h3>
+            <p class="role__title reveal">Frontend Web Developer · Banking &amp; Financial Services</p>
+            <ul class="role__list">
+              <li class="reveal">Developed and maintained production web apps for TECU, a Trinidad and Tobago financial institution serving 10,000+ daily users.</li>
+              <li class="reveal">Optimised Next.js SSR — page loads 25% faster, Lighthouse scores above 90.</li>
+              <li class="reveal">Implemented token-based auth with Axios interceptors and integrated REST APIs across iDocx, Ambanking Web Portal and iBackOffice.</li>
+              <li class="reveal">Shipped production fixes under tight deadlines, including resolving critical issues during 5+ live client demos.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role">
+          <div class="role__line"></div>
+          <div class="role__meta reveal"><span class="mono">2022</span><span class="chip">education</span></div>
+          <div class="role__body">
+            <h3 class="role__company reveal">Acharya Institute of Technology</h3>
+            <p class="role__title reveal">B.Tech, Electrical &amp; Electronics Engineering · Bengaluru</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- WORK (horizontal pinned on desktop) -->
+    <section class="work" id="work" data-scene="work">
+      <div class="work__head wrap">
+        <p class="label mono reveal">03 — Selected work</p>
+        <h2 class="section-title"><span class="split">Things that talk back</span></h2>
+      </div>
+      <div class="work__viewport">
+        <div class="work__track">
+          <article class="card tilt">
+            <div class="card__top"><span class="mono">01</span><span class="mono card__co">Rezolve AI</span></div>
+            <div class="card__visual vis-sse" aria-hidden="true">
+              <div class="sse-row"><i>event</i> guest.request <em>room 412 · towels</em></div>
+              <div class="sse-row"><i>event</i> handoff.ai→human <em>concierge</em></div>
+              <div class="sse-row"><i>event</i> task.ack <em>optimistic ✓</em></div>
+              <div class="sse-row"><i>retry</i> reconnect <em>last-event-id 1842</em></div>
+            </div>
+            <h3>Hotels Guest-Services &amp; Staff Ops</h3>
+            <p>Real-time platform for AI-powered guest services with AI-to-human handoff. SSE staff notifications with optimistic updates, rollback and reconnection recovery; RBAC, feature flags, accessible WAI-ARIA tabs; search, filtering &amp; pagination moved server-side.</p>
+            <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>LiveKit</li><li>SSE</li><li>Vitest</li></ul>
+          </article>
+
+          <article class="card tilt">
+            <div class="card__top"><span class="mono">02</span><span class="mono card__co">Rezolve AI</span></div>
+            <div class="card__visual vis-wave" aria-hidden="true">
+              <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <span class="mono">barge-in · mute · reconnect</span>
+            </div>
+            <h3>Eko — Real-Time Voice Assistant</h3>
+            <p>State-driven Rive mascot animations synced to live conversational states, plus barge-in, mute controls, reconnection handling and conversation history. Preloaded &amp; cached animations; fixed cross-platform issues on iOS and Android. Top-2 contributor (~185 commits).</p>
+            <ul class="tags"><li>React</li><li>Vite</li><li>Pipecat</li><li>Rive</li></ul>
+          </article>
+
+          <article class="card tilt">
+            <div class="card__top"><span class="mono">03</span><span class="mono card__co">Rezolve AI</span></div>
+            <div class="card__visual vis-md" aria-hidden="true">
+              <div><span class="mono dim">chat ›</span> Check-in is <b>3 PM</b> — see <u>house rules</u></div>
+              <div><span class="mono dim">voice ›</span> Check-in is 3 PM — see house rules</div>
+              <span class="mono ok">41 tests passing</span>
+            </div>
+            <h3>Markdown-aware Concierge Voice Agent</h3>
+            <p>Cross-stack React + Python feature: Markdown is stripped before ElevenLabs speech generation and re-attached to the live text stream, so chat stays formatted while speech stays clean.</p>
+            <ul class="tags"><li>React</li><li>Python</li><li>ElevenLabs</li><li>Streaming</li></ul>
+          </article>
+
+          <article class="card tilt">
+            <div class="card__top"><span class="mono">04</span><span class="mono card__co">Impacto Digifin</span></div>
+            <div class="card__visual vis-gauge" aria-hidden="true">
+              <div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" class="g-bg"/><circle cx="60" cy="60" r="48" class="g-fg"/></svg><b>90+</b></div>
+              <div class="gauge__meta mono"><span>Lighthouse</span><b>−25%</b><span>page load time</span></div>
+            </div>
+            <h3>TECU Digital Banking</h3>
+            <p>Production banking apps for 10,000+ daily users. Next.js SSR tuned for 25% faster loads; token auth via Axios interceptors; REST integrations across iDocx, Ambanking Web Portal and iBackOffice.</p>
+            <ul class="tags"><li>Next.js</li><li>SSR</li><li>Axios</li><li>REST</li></ul>
+          </article>
+
+          <article class="card card--outro">
+            <p class="mono">more on</p>
+            <a class="card__big magnetic" href="https://github.com/Subhranil12345" target="_blank" rel="noopener">GitHub ↗</a>
+          </article>
+        </div>
+      </div>
+      <div class="work__progress wrap" aria-hidden="true"><i></i></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills" id="skills" data-scene="skills">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__row"><span>React.js ✦ Next.js ✦ TypeScript ✦ Tailwind CSS ✦ Three.js ✦ LiveKit ✦ Pipecat ✦ Rive ✦&nbsp;</span><span>React.js ✦ Next.js ✦ TypeScript ✦ Tailwind CSS ✦ Three.js ✦ LiveKit ✦ Pipecat ✦ Rive ✦&nbsp;</span></div>
+        <div class="marquee__row marquee__row--rev"><span>SSE ✦ Zustand ✦ Redux Toolkit ✦ Vitest ✦ TDD ✦ WAI-ARIA ✦ Python ✦ ElevenLabs ✦&nbsp;</span><span>SSE ✦ Zustand ✦ Redux Toolkit ✦ Vitest ✦ TDD ✦ WAI-ARIA ✦ Python ✦ ElevenLabs ✦&nbsp;</span></div>
+      </div>
+      <div class="wrap">
+        <p class="label mono reveal">04 — Toolkit</p>
+        <div class="skills__grid">
+          <div class="skill reveal"><h4>Languages</h4><p>TypeScript, JavaScript (ES6+), Python, HTML5, CSS3</p></div>
+          <div class="skill reveal"><h4>Frontend</h4><p>React.js, Next.js (SSR / SSG / CSR), Tailwind CSS, responsive design, accessibility (WAI-ARIA)</p></div>
+          <div class="skill reveal"><h4>State</h4><p>Redux Toolkit, Zustand, Context API, React Hooks, custom hooks</p></div>
+          <div class="skill reveal"><h4>APIs &amp; real-time</h4><p>REST, Axios, Server-Sent Events, OAuth, token-based auth</p></div>
+          <div class="skill reveal"><h4>Voice AI &amp; motion</h4><p>LiveKit, Pipecat, ElevenLabs, Rive</p></div>
+          <div class="skill reveal"><h4>Testing &amp; quality</h4><p>Vitest, React Testing Library, TDD, Zod</p></div>
+          <div class="skill reveal"><h4>Performance</h4><p>Code splitting, lazy loading, SSR optimisation, Lighthouse</p></div>
+          <div class="skill reveal"><h4>Tools</h4><p>Git, Vite, Sentry, Figma</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIDE PROJECTS -->
+    <section class="side" data-scene="side">
+      <div class="wrap">
+        <p class="label mono reveal">05 — After hours</p>
+        <h2 class="section-title"><span class="split">Side quests</span></h2>
+        <div class="side__list">
+          <a class="side__item reveal" href="https://github.com/Subhranil12345/crypto-portfolio-manager" target="_blank" rel="noopener">
+            <span class="mono">TypeScript</span><h4>crypto-portfolio-manager</h4><p>A crypto market UI, headed toward automating a trading strategy.</p><span class="side__arrow">↗</span>
+          </a>
+          <a class="side__item reveal" href="https://github.com/Subhranil12345/DeadNorth" target="_blank" rel="noopener">
+            <span class="mono">GDScript</span><h4>DeadNorth</h4><p>4-player co-op survival game with adaptive enemy AI and a procedural world.</p><span class="side__arrow">↗</span>
+          </a>
+          <a class="side__item reveal" href="https://github.com/Subhranil12345/Portfoliothreejs" target="_blank" rel="noopener">
+            <span class="mono">Three.js</span><h4>Portfoliothreejs</h4><p>Early experiments in 3D on the web.</p><span class="side__arrow">↗</span>
+          </a>
+          <a class="side__item reveal" href="https://github.com/Subhranil12345/Covers-UI" target="_blank" rel="noopener">
+            <span class="mono">UI</span><h4>Covers-UI</h4><p>A home for my vocal covers — and an excuse to practise.</p><span class="side__arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact" data-scene="contact">
+      <div class="wrap">
+        <p class="label mono reveal">06 — Contact</p>
+        <h2 class="contact__title"><span class="split">Let's build</span><span class="split contact__accent">something live.</span></h2>
+        <a class="contact__mail magnetic" href="mailto:subhranildas1429@gmail.com">subhranildas1429@gmail.com</a>
+        <div class="contact__links reveal">
+          <a class="btn btn--primary magnetic" href="Subhranil_Das_Resume.pdf" download>Download résumé ↓</a>
+          <a class="btn magnetic" href="https://www.linkedin.com/in/subhranil-das-265782167/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn magnetic" href="https://github.com/Subhranil12345" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <footer class="footer wrap mono">
+        <span>© 2026 Subhranil Das</span>
+        <span>Siliguri · <span id="clock">--:--</span> IST</span>
+        <span>Three.js · GSAP · GLSL</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
